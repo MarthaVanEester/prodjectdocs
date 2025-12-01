@@ -1,0 +1,212 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+body{
+    background-image: url(achtergrond.jpg);
+    background-color: rgb(255, 247, 226);
+    color: #ffc0f5;
+    height:auto;
+    min-height:100vh;
+}
+/* Container styling */
+.container {
+    font-family: 'Roboto';
+    max-width: 65vw;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.title {
+    font-family: 'Montserrat';
+    font-size: 1em;
+    font-weight: bold;
+    text-transform: capitalize;
+    margin-top: 2em;
+}
+
+/* Header + loader */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.header-loader {
+    width: 1050px;
+    height: 6px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #ff8a8a, #ffc0cb, #ffe6f0);
+    background-size: 300% 100%;
+    animation: loaderShift 10s linear infinite;
+}
+
+@keyframes loaderShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Home background helper */
+.home, body.home {
+    background-image: linear-gradient(rgba(0,0,0,0.36), rgba(0,0,0,0.36)), url(assets/achtergrond.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: #ffffff;
+}
+.home .container {
+    background-image: linear-gradient(rgba(0,0,0,0.36), rgba(0,0,0,0.36)), url(assets/achtergrond.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 18px;
+    border-radius: 8px;
+    color: #ffffff;
+    min-height: 60vh;
+}
+
+/* Week buttons: two rows layout */
+.week-buttons-container {
+    margin-top: 3em;
+    padding-top: 2em;
+    padding-bottom: 2em;
+    border-top: 1px solid #e6e6e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.vertical-buttons {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 240px);
+    gap: 12px;
+    justify-content: center;
+    align-items: start;
+    width: fit-content;
+}
+
+.vertical-buttons li {
+    margin: 0;
+}
+
+/* SVG folder button styling */
+.week-button {
+    position: relative;
+    width: 240px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 4px;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.week-button svg {
+    width: 220px;
+    height: 220px;
+    color: #ffc0cb;
+    transition: color 0.2s ease;
+    flex-shrink: 0;
+    position: center;
+}
+
+.week-button:hover {
+    transform: scale(1.08);
+}
+
+.week-button:hover svg {
+    color: #ff0080;
+}
+
+.week-button-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ff9df0;
+    pointer-events: none;
+    text-align: center;
+    max-width: 240px;
+    margin-top: 12px;
+    line-height: 1.2;
+}
+
+/* Image box gallery and text helpers */
+.image-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.image-box {
+    width: 220px;
+    height: 140px;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+}
+
+.page-text {
+    max-width: 720px;
+    margin: 18px auto;
+    text-align: center;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 1400px) {
+    .vertical-buttons {
+        grid-template-columns: repeat(5, 200px);
+    }
+    .week-button {
+        width: 200px;
+        height: 260px;
+    }
+    .week-button svg {
+        width: 180px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 640px) {
+    .image-box {
+        width: 160px;
+        height: 110px;
+    }
+    .header-loader {
+        width: 100px;
+    }
+    .vertical-buttons {
+        grid-template-columns: repeat(3, 150px);
+    }
+    .week-button {
+        width: 150px;
+        height: 200px;
+    }
+    .week-button svg {
+        width: 130px;
+        height: 130px;
+    }
+    .week-button-text {
+        font-size: 0.85rem;
+    }
+}
+
+
